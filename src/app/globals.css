@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  --gogi-bg-primary: #09090b;
+  --gogi-glass-bg: rgba(24, 24, 28, 0.72);
+  --gogi-glass-border: rgba(255, 255, 255, 0.1);
+  --gogi-crimson: #e62e2d;
+  --gogi-ember: #f97316;
+  --gogi-gold: #f5c451;
+  --gogi-text-primary: #fafafa;
+  --gogi-text-secondary: #a1a1aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--gogi-bg-primary);
+  color: var(--gogi-text-primary);
+  font-family: var(--font-be-vietnam), var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.gogi-glass {
+  background: var(--gogi-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--gogi-glass-border);
+}
+
+.gogi-spotlight-glow {
+  box-shadow: 0 0 40px rgba(230, 46, 45, 0.5), 0 0 15px rgba(245, 196, 81, 0.4);
+}
+
+.gogi-reel-mask {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%,
+    black 30%,
+    black 70%,
+    rgba(0, 0, 0, 0.35) 86%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 14%,
+    black 30%,
+    black 70%,
+    rgba(0, 0, 0, 0.35) 86%,
+    transparent 100%
+  );
+}
+
+.gpu-accelerated {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Custom slim scrollbar for check-in dropdown list */
+.gogi-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.gogi-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+}
+
+.gogi-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(245, 196, 81, 0.3);
+  border-radius: 9999px;
+}
+
+.gogi-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 46, 45, 0.65);
+}
+
+@keyframes gogiPulseRing {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+}
+
+.animate-gogi-pulse {
+  animation: gogiPulseRing 4.5s ease-in-out infinite;
+}
